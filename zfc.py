@@ -580,6 +580,7 @@ env: list[dict[str, ZFCFunction | ZFCSet | str | int | Rat | float | Cardinal]] 
         "divs": ZFCFunction(N, Set, divs, "divs"),
         "dom": ZFCFunction(Functions, Set, dom, "dom"),
         "range": ZFCFunction(Functions, Set, rng, "range"),
+        "float": ZFCFunction(Q, Q, float, "float"),
     }
 ]
 pending = {}
@@ -617,7 +618,7 @@ def evaluate(
                 if pend is not None:
                     if val not in pending[value["var"]][0]:
                         raise TypeError(
-                            f"{value['var']} must belong to {pending[value['var']]} by definition"
+                            f"{value['var']} must belong to {pending[value['var']][0]} by definition"
                         )
                     env[-1][value["var"]] = val
                     del pending[value["var"]]

@@ -40,4 +40,4 @@ print(|Q|); // abs check;
 print(|Q| in Cardinals);
 print(1 in (Q or {(1, 2)}));
 print((1, 2) in (Q or {(1, 2)}));
-print(Q)
+print(Q);

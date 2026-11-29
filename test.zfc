@@ -1,5 +1,12 @@
-let stop0 in N;
-Pi_(stop0:=0)^(stop0>0) (print("hi"), stop0 := 1);
-let f: {1, 2, 3} -> Q;
-f(x) := x+3;
-print(dom(f));
+let factorial: N -> N;
+factorial(n) := cases{
+    1 if n = 0,
+    factorial(n - 1) * n else
+};
+
+let L in Q;
+let i in N;
+L := Sigma_(i := 0)^(i = 5) (
+    i:=i+1, float(1 / (10 ^ (factorial(i))))
+);
+print(L);
