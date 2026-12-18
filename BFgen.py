@@ -1,7 +1,8 @@
 import argparse
 import json
+import os
 
-with open('BFgen.json') as j:
+with open(os.path.join(os.path.dirname(__file__), 'BFgen.json')) as j:
     lst: list[str] = json.load(j)
 
 
